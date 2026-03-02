@@ -1,0 +1,290 @@
+:root{
+  --bg:#0b0f14;
+  --panel:#121925;
+  --panel2:#0f1622;
+  --line:#233044;
+  --text:#e7eefc;
+  --muted:#9db0cf;
+  --accent:#7aa7ff;
+
+  --slotH: clamp(40px, 5.0vh, 56px);
+  --colGap: 10px;
+  --pad: 12px;
+
+  --startHour: 8;
+  --endHour: 22;
+  --radius: 14px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", Segoe UI, Roboto;
+  background: linear-gradient(180deg, #070a0f 0%, #0b0f14 100%);
+  color:var(--text);
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  background: rgba(10,14,20,.75);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top:0;
+  z-index:10;
+}
+.brand{font-weight:800; letter-spacing:.3px;}
+.datewrap{display:flex; gap:10px; align-items:center; color:var(--muted); font-size:14px;}
+.datewrap input{
+  background: var(--panel2);
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:8px 10px;
+  border-radius:10px;
+}
+button{
+  background: var(--accent);
+  border:0;
+  color:#07101f;
+  font-weight:700;
+  padding:9px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+button.ghost{
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+button:hover{filter: brightness(1.05);}
+
+.layout{
+  display:grid;
+  grid-template-columns: 320px 100px 1fr;
+  gap:14px;
+  padding:14px;
+  height: calc(100vh - 58px);
+}
+
+.left{
+  display:grid;
+  grid-template-rows: 1fr 1fr;
+  gap:14px;
+  min-width: 280px;
+}
+
+.panel{
+  background: rgba(18,25,37,.9);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding:12px;
+  overflow:hidden;
+}
+.panel h2{ margin:0 0 10px 0; font-size:16px; }
+.hint{color:var(--muted); font-weight:600; font-size:12px;}
+.addrow{ display:flex; gap:8px; margin-bottom:10px; }
+.addrow input{
+  flex:1;
+  padding:9px 10px;
+  background: var(--panel2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  color: var(--text);
+}
+
+.cardlist{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  overflow:auto;
+  padding-right:6px;
+  height: calc(100% - 56px);
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding:10px 10px;
+  cursor:grab;
+  position: relative;
+  user-select:none;
+}
+.card:active{cursor:grabbing;}
+.card .row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.card .title{
+  font-weight:800;
+  font-size:14px;
+  line-height:1.35;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+.card .right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.badge{
+  font-size:11px;
+  padding:3px 8px;
+  border-radius: 999px;
+  border:1px solid rgba(122,167,255,.35);
+  color: var(--accent);
+  white-space:nowrap;
+}
+
+.icon-btn{
+  width:26px; height:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+  cursor:pointer;
+  user-select:none;
+  padding:0;
+  line-height:1;
+  font-size:14px;
+}
+.icon-btn:hover{filter: brightness(1.1);}
+.icon-btn:active{transform: translateY(1px);}
+
+/* Time */
+.times{
+  background: rgba(18,25,37,.55);
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  overflow:hidden;
+}
+.times-head{
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+  color: var(--muted);
+  font-weight:700;
+  font-size:13px;
+}
+.times-body{
+  position:relative;
+  height: calc((var(--endHour) - var(--startHour)) * var(--slotH));
+  padding: var(--pad);
+}
+.timeLabel{
+  height: var(--slotH);
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  color: var(--muted);
+  font-size:12px;
+  padding-top:2px;
+}
+
+/* Board */
+.board{
+  background: rgba(18,25,37,.55);
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.board-head{
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+  font-weight:800;
+}
+.board-body{
+  position:relative;
+  flex:1;
+  min-height: 300px;
+  background: rgba(8,12,18,.35);
+}
+
+.grid, .schedule{
+  position:absolute;
+  inset:0;
+  padding: var(--pad);
+  display:grid;
+  grid-template-rows: repeat(calc(var(--endHour) - var(--startHour)), var(--slotH));
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--colGap);
+  border-radius: var(--radius);
+}
+
+.grid{ pointer-events:none; }
+.grid .cell{
+  border:1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  background: rgba(255,255,255,.02);
+}
+
+/* ✅ 완전 둥근(형광펜 느낌) */
+.block-seg{
+  position:relative;
+  border-radius: 999px;   /* 핵심 변경 */
+  border:1px solid rgba(0,0,0,.12);
+
+  background: var(--bg, rgba(122,167,255,1));
+  color: var(--fg, #061023);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 10px 44px 10px 12px;
+  overflow:hidden;
+  cursor:grab;
+  user-select:none;
+}
+.block-seg.done{
+  background: rgba(150,160,175,1) !important;
+  border-color: rgba(255,255,255,.12);
+  color:#0b0f14 !important;
+}
+.block-seg .title{
+  font-weight:900;
+  font-size:14px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width: 100%;
+  text-align:center;
+}
+.block-seg .block-actions{
+  position:absolute;
+  top:8px;
+  right:8px;
+  display:flex;
+  gap:6px;
+  z-index:2;
+}
+.block-seg .resize-handle-left,
+.block-seg .resize-handle-right{
+  position:absolute;
+  top:8px;
+  bottom:8px;
+  width:10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.14);
+  border:1px solid rgba(0,0,0,.18);
+  z-index:2;
+}
+.block-seg .resize-handle-left{ left:8px; cursor: ew-resize; }
+.block-seg .resize-handle-right{ right:8px; cursor: ew-resize; }
+
+.droppable.drop-active{
+  outline: 2px dashed rgba(122,167,255,.35);
+  outline-offset: 8px;
+}

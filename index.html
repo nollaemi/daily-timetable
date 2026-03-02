@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Timetable v1.2</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Daily Timetable</div>
+    <div class="datewrap">
+      <label for="day">Date</label>
+      <input id="day" type="date" />
+      <button id="clearDay" class="ghost">오늘 일정 초기화</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT -->
+    <section class="left">
+      <div class="panel">
+        <h2>To Do</h2>
+        <div class="addrow">
+          <input id="todoInput" type="text" placeholder="할 일을 입력하고 Enter" />
+          <button id="addTodo">추가</button>
+        </div>
+        <div id="todoList" class="cardlist droppable" data-dropzone="todo"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Big 3 <span class="hint">(최대 3개)</span></h2>
+        <div id="big3List" class="cardlist droppable" data-dropzone="big3"></div>
+      </div>
+    </section>
+
+    <!-- MIDDLE (time labels) -->
+    <section class="times">
+      <div class="times-head">Time</div>
+      <div id="timeLabels" class="times-body"></div>
+    </section>
+
+    <!-- RIGHT (timetable) -->
+    <section class="board">
+      <div class="board-head">Timetable</div>
+      <div class="board-body">
+        <div id="grid" class="grid"></div>
+        <div id="schedule" class="schedule droppable" data-dropzone="schedule"></div>
+      </div>
+      <!-- 문구 제거 -->
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
